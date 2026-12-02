@@ -1,6 +1,6 @@
 /*
  * Archivo:      AnimacionFlotar.cs
- * Autor:        Karol Nathalia Gomez
+ * Autora:       Karol Nathalia Gómez Serrano
  * Materia:      Videojuegos II
  * Profesor:     Nicolás Arrioja Landa Cosío
  * Descripción:  Animación de flotación realizada por código utilizando

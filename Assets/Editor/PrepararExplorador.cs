@@ -1,3 +1,21 @@
+/*
+ * Archivo:      PrepararExplorador.cs  (script de EDITOR)
+ * Autora:       Karol Nathalia Gómez Serrano
+ * Materia:      Videojuegos II
+ * Profesor:     Nicolás Arrioja Landa Cosío
+ * Descripción:  Coloca el modelo animado del explorador (paquete KayKit,
+ *               licencia CC0) dentro del objeto del jugador:
+ *               1. Importa el modelo con animaciones de tipo Legacy y deja
+ *                  solo los clips de reposo, caminar, correr y sigilo, en
+ *                  ciclo.
+ *               2. Oculta el cuerpo de primitivas anterior y agrega el
+ *                  modelo con su textura.
+ *               3. Le agrega el componente AnimadorExplorador, que elige
+ *                  el clip según el estado del jugador, y una luz cálida
+ *                  que funciona como farol.
+ *               Lo llama PrepararBosque al construir la escena.
+ */
+
 using System;
 using System.IO;
 using System.Linq;
@@ -5,6 +23,10 @@ using UnityEngine;
 using UnityEditor;
 public static class PrepararExplorador
 {
+    /*
+     * Crear
+     * Recibe: el transform del jugador donde se coloca el modelo.
+     */
     public static void Crear(Transform jugador)
     {
         const string path="Assets/External/KayKit/RogueHooded.fbx";

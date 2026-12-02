@@ -1,6 +1,6 @@
 /*
  * Archivo:      AnimacionAleteo.cs
- * Autor:        Karol Nathalia Gomez
+ * Autora:       Karol Nathalia Gómez Serrano
  * Materia:      Videojuegos II
  * Profesor:     Nicolás Arrioja Landa Cosío
  * Descripción:  Animación de aleteo realizada por código utilizando

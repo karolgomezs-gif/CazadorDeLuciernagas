@@ -1,6 +1,6 @@
 /*
  * Archivo:      AnimacionBrillo.cs
- * Autor:        Karol Nathalia Gomez
+ * Autora:       Karol Nathalia Gómez Serrano
  * Materia:      Videojuegos II
  * Profesor:     Nicolás Arrioja Landa Cosío
  * Descripción:  Animación del parpadeo de una luz, hecha por código con

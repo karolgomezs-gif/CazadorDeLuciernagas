@@ -1,6 +1,6 @@
 /*
  * Archivo:      AnimacionCaminar.cs
- * Autor:        Karol Nathalia Gomez
+ * Autora:       Karol Nathalia Gómez Serrano
  * Materia:      Videojuegos II
  * Profesor:     Nicolás Arrioja Landa Cosío
  * Descripción:  Ciclo de caminata realizado por código, utilizando

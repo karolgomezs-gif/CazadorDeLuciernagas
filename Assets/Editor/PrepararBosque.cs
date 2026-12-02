@@ -1,3 +1,25 @@
+/*
+ * Archivo:      PrepararBosque.cs  (script de EDITOR)
+ * Autora:       Karol Nathalia Gómez Serrano
+ * Materia:      Videojuegos II
+ * Profesor:     Nicolás Arrioja Landa Cosío
+ * Descripción:  Construye la escena BosqueLunar a partir de la escena
+ *               original Juego: conserva los personajes y su lógica y
+ *               sustituye el paisaje de primitivas por el bosque con
+ *               modelos del kit de naturaleza (licencia CC0):
+ *               - Borde boscoso de 96 árboles y 48 rocas, vegetación baja
+ *                 que no bloquea el paso y un sendero serpenteante con
+ *                 textura de ruido generada por código.
+ *               - El santuario de piedra con cristales en el centro.
+ *               - Las posiciones y parámetros de los personajes, la ruta
+ *                 del búho, la iluminación nocturna, la niebla y la cámara.
+ *               Después ejecuta las pruebas de lógica y compila el juego.
+ *               Los números aleatorios usan una semilla fija (2026) para
+ *               que el bosque siempre quede igual.
+ *
+ *               Menú: Luciernagas > Preparar bosque y construir
+ */
+
 using System;
 using System.IO;
 using System.Linq;
@@ -7,12 +29,21 @@ using UnityEditor.SceneManagement;
 using UnityEditor.Build.Reporting;
 public static class PrepararBosque
 {
+    // Objeto que agrupa todo el paisaje
     static Transform arte;
+    // Generador de números aleatorios con semilla fija
     static System.Random random=new System.Random(2026);
+    // Carpeta y materiales del bosque
     static string mats="Assets/Materiales/Bosque";
     static Material suelo,piedra,musgo,brillo,camino;
+    // Materiales ya convertidos a la paleta del bosque, por nombre
     static System.Collections.Generic.Dictionary<string,Material> paleta=new System.Collections.Generic.Dictionary<string,Material>();
+    // Número aleatorio entre a y b
     static float R(float a,float b)=>(float)(a+random.NextDouble()*(b-a));
+
+    /*
+     * Ejecutar construye la escena, la guarda, corre las pruebas y compila.
+     */
     [MenuItem("Luciernagas/Preparar bosque y construir")]
     public static void Ejecutar()
     {
@@ -135,6 +166,7 @@ public static class PrepararBosque
         File.WriteAllText("Entrega/build.txt",report.summary.result+"\nDuración: "+report.summary.totalTime+"\nBytes: "+report.summary.totalSize);
         if(report.summary.result!=BuildResult.Succeeded) throw new Exception("Build falló: "+report.summary.result);
     }
+    // Crea o actualiza un material mate con el color indicado (opcionalmente luminoso)
     static Material Mat(string nombre,Color color,bool emitir=false)
     {
         var old=AssetDatabase.LoadAssetAtPath<Material>(mats+"/"+nombre+".mat");
@@ -143,6 +175,8 @@ public static class PrepararBosque
         if(emitir) { mat.EnableKeyword("_EMISSION"); mat.SetColor("_EmissionColor",color*1.5f); }
         string path=mats+"/"+nombre+".mat"; if(!old) AssetDatabase.CreateAsset(mat,path); else EditorUtility.SetDirty(mat); return mat;
     }
+    // Instancia un modelo del kit de naturaleza y cambia sus materiales por
+    // los de la paleta del bosque según el nombre (madera, hojas, etc.)
     static Transform Modelo(string nombre,Vector3 p,float escala)
     {
         var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/External/Nature/"+nombre+".fbx");
@@ -173,12 +207,15 @@ public static class PrepararBosque
         o.isStatic=true;
         return o.transform;
     }
+    // Crea una primitiva decorativa sin colisionador
     static Transform Forma(PrimitiveType tipo,string nombre,Vector3 p,Vector3 escala,Material mat)
     {
         var g=GameObject.CreatePrimitive(tipo); g.name=nombre; g.transform.SetParent(arte);
         g.transform.position=p; g.transform.localScale=escala; g.GetComponent<Renderer>().sharedMaterial=mat;
         UnityEngine.Object.DestroyImmediate(g.GetComponent<Collider>()); g.isStatic=true; return g.transform;
     }
+    // Genera la malla del sendero: 81 pares de vértices a lo largo de Z que
+    // ondulan en X con una función seno y tienen un ancho variable
     static void Sendero()
     {
         var vertices=new Vector3[162]; var uv=new Vector2[162]; var tris=new int[80*6];
@@ -195,6 +232,7 @@ public static class PrepararBosque
         if(old) { EditorUtility.CopySerialized(mesh,old); UnityEngine.Object.DestroyImmediate(mesh); mesh=old; } else AssetDatabase.CreateAsset(mesh,path);
         var o=new GameObject("Sendero"); o.transform.SetParent(arte); o.AddComponent<MeshFilter>().sharedMesh=mesh; o.AddComponent<MeshRenderer>().sharedMaterial=camino;
     }
+    // Guarda en un archivo PNG lo que ve la cámara (1280 x 720)
     static void Captura(Camera cam,string path)
     {
         var rt=new RenderTexture(1280,720,24); cam.targetTexture=rt; cam.Render();

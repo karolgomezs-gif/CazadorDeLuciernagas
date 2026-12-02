@@ -1,6 +1,6 @@
 /*
  * Archivo:      OrientacionVisual.cs
- * Autor:        Karol Nathalia Gomez
+ * Autora:       Karol Nathalia Gómez Serrano
  * Materia:      Videojuegos II
  * Profesor:     Nicolás Arrioja Landa Cosío
  * Descripción:  Gira el modelo visual de un personaje hacia la dirección
